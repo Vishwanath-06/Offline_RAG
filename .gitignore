@@ -1,0 +1,22 @@
+# 1. Ignore the v2 folder completely
+v2/
+study_materials/
+# 2. Ignore Python compilation files
+__pycache__/
+*.pyc
+
+# 3. Ignore the large Demo video (Link it in README instead)
+Demo.mp4
+
+# 4. Ignore the Chroma Database (Best Practice)
+# It is better to commit the 'study_materials' and let users 
+# re-run 'ingest.py' to build the DB locally. 
+# Committing binaries causes conflicts and bloats the repo.
+chroma_db/
+
+# 5. Ignore any virtual environment (if you have one)
+.venv/
+env/
+
+# 6. Ignore system files
+.DS_Store
