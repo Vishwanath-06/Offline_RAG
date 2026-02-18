@@ -6,110 +6,118 @@ A fully local Retrieval Augmented Generation (RAG) system that allows you to cha
 
 **Watch the Demo Video Here:** *[Google Drive link](https://drive.google.com/drive/folders/1a6hcB3Sxg6W0VNddcK0SXNPqymL71eif)*
 
----
 
 ## 🚀 Features
 - **100% Offline:** No API keys or internet required for inference.
 - **Multi-Model Support:** Switch between Gemma 2, Phi-3, and Mistral.
 - **Custom Knowledge Base:** Ingests your own PDFs and text files.
-- **Vector Search:** Uses ChromaDB for efficient document retrieval.
+- **Diagnostics Tools:** Built-in scripts to verify offline readiness.
+- **Low-Spec Optimized:** Runs efficiently on standard hardware (Check `setup.md` for details).
 
----
+
 
 ## 🛠️ Prerequisites
 
-Before running the Python code, you must install **Ollama** and pull the required models.
+1. **Install Ollama:** Download from [ollama.com](https://ollama.com).
+2. **Python 3.10+** installed.
 
-### 1. Install Ollama
-Download and install Ollama from [ollama.com](https://ollama.com).
-
-### 2. Pull Required Models
-Open your terminal/command prompt and run the following commands to download the models used in this project:
-
-```bash
-# Google's lightweight model (1.6 GB)
-ollama pull gemma2:2b
-
-# Microsoft's Phi-3 (2.2 GB)
-ollama pull phi3
-
-# Mistral 7B (4.4 GB)
-ollama pull mistral
-
-```
-
----
 
 ## 📥 Installation
 
 1. **Clone the repository**
-```bash
-git clone <https://github.com/Vishwanath-06/Offline_RAG>
-cd <Offline_RAG>
-
-```
-
-
+   ```bash
+   git clone https://github.com/Vishwanath-06/Offline_RAG
+   cd Offline_RAG
 2. **Install Python Dependencies**
-```bash
-pip install -r requirements.txt
+    ```bash
+    pip install -r requirements.txt
+---
 
+## ⚙️ Automated Setup (Run Once Online)
+
+Before going offline, run the automated setup script. This downloads the embedding models and pulls the required LLM (Phi-3 by default) to your machine.
+
+```bash
+python cache_models.py
 ```
 
-
+*Tip: If you prefer manual setup, you can run `ollama pull phi3` (or `mistral`, `gemma2:2b`) and ensure `sentence-transformers` is installed.*
 
 ---
 
-## ⚙️ Setup & Usage
+## 📚 Building Your Knowledge Base
 
-Since this project excludes large data files, you need to build your local database first.
+1. **Add Your Documents**
+Create a folder named `study_materials` and add your files.
+    ```bash
+    mkdir study_materials
+Copy your .pdf, .txt, or .md files into this folder
 
-### 1. Add Your Documents
 
-Create a folder named `study_materials` in the root directory and add your PDF notes or documents there.
 
-```bash
-mkdir study_materials
-# Copy your .pdf or .txt files into this folder
 
-```
+2. **Ingest Documents**
+Process the documents into the local vector database.
+    ```bash
+    python ingest.py
 
-### 2. Build the Vector Database
+## 🧪 Verification (Optional)
 
-Run the ingestion script to process your documents and save them to the local ChromaDB.
+Want to make sure everything will work when you disconnect the internet? We have included diagnostic scripts:
 
-```bash
-python ingest.py
+1. **Full System Test:**
+Checks Ollama, Database, Embeddings, and Internet status.
+    ```bash
+    python offline_test.py
+2. **Cache Verification:**
+Strictly checks if the embedding model is accessible without internet.
+    ```bash
+    python verify_cache.py
+## 💬 Usage (Offline)
 
-```
+Once setup and ingestion are complete, you can disconnect your internet.
 
-### 3. Run the Application
-
-Start the main application to begin chatting with your documents.
+**Start the Application:**
 
 ```bash
 python main.py
 
 ```
 
-*(Open `interface.html` in your browser if the script doesn't open it automatically, or follow the terminal output).*
+*(Open `interface.html` in your browser if it doesn't open automatically).*
+
+---
+
+## ⚡ Performance & Low-End PC Guide
+
+Running on a laptop with 4GB-8GB RAM?
+Check **[setup.md]()** for a detailed guide on:
+
+* Selecting smaller models (TinyLlama/Gemma 2B).
+* Optimizing chunk sizes and retrieval speed.
+* Reducing memory usage.
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-├── chroma_db/            # (Generated) Local vector database storage
+├── chroma_db/            # (Generated) Local vector database
 ├── study_materials/      # (User Required) Place your documents here
 ├── v2/                   # (Ignored) Future experimental versions
-├── ingest.py             # Script to process documents -> Embeddings
-├── main.py               # Main application logic
-├── interface.html        # User Interface
-├── requirements.txt      # Python dependencies
-└── README.md             # Documentation
+├── cache_models.py       # [SETUP] Downloads models for offline use
+├── ingest.py             # [SETUP] Processes documents -> Database
+├── offline_test.py       # [TEST] Verifies system health & offline readiness
+├── verify_cache.py       # [TEST] Strict embedding cache check
+├── main.py               # [RUN] Main API application
+├── interface.html        # [RUN] User Interface
+├── setup.md              # Performance optimization guide
+└── requirements.txt      # Dependencies
 
 ```
 
 ## 🤝 Contributing
+Made by Vishwanath.T
 
 Feel free to open issues or submit pull requests if you have suggestions for improving the retrieval accuracy or UI.
+
